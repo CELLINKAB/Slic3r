@@ -29,4 +29,13 @@
         <supportedOS Id="{8e0f7a12-bfb3-4fe8-b9a5-48fd50a15a9a}"/>
       </application>
     </compatibility>
+    <!-- Run with UTF-8 as the process's ANSI code page (Windows 10 1903 and later). Perl takes
+         its arguments and opens files through the ANSI API, and the C++ code passes UTF-8 paths
+         to narrow APIs, so under any other code page a path with a non-ASCII character, such as
+         one under C:\Users\<name>, fails to load or write. Older Windows ignores this setting. -->
+    <application xmlns="urn:schemas-microsoft-com:asm.v3">
+        <windowsSettings>
+            <activeCodePage xmlns="http://schemas.microsoft.com/SMI/2019/WindowsSettings">UTF-8</activeCodePage>
+        </windowsSettings>
+    </application>
 </assembly>
